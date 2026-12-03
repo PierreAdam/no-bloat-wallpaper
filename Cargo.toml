@@ -27,7 +27,7 @@ image = { version = "0.25", optional = true, default-features = false, features 
 thumbnails = ["dep:image"]
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_System_Power", "Win32_System_SystemInformation", "Win32_Globalization"] }
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_System_Power", "Win32_System_SystemInformation", "Win32_Globalization"] }
 
 [profile.release]
 opt-level = "z"
