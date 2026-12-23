@@ -75,11 +75,16 @@ jobs:
         with:
           name: windows
           path: dist
-      # One flat folder, plus SHA-256 checksums so downloads can be verified.
+      # One flat folder, plus SHA-256 checksums so downloads can be verified. GitHub turns
+      # spaces in asset names into dots, so rename first to keep SHA256SUMS.txt matching.
       - run: |
           mkdir release
           find dist -type f -exec mv {} release/ \;
-          cd release && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+          cd release
+          for f in *" "*; do
+            if [ -e "$f" ]; then mv "$f" "${f// /.}"; fi
+          done
+          sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           files: release/*
